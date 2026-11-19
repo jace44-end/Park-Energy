@@ -1,0 +1,28 @@
+# 系统全局配置：所有可变参数集中在此，禁止把密钥/地址写死在代码里
+server:
+  host: 0.0.0.0          # 监听地址；部署平台会注入 PORT 环境变量覆盖 port
+  port: 8000             # 本地默认端口
+
+auth:
+  secret: "hg-energy-agent-secret-2026"   # HMAC 签名密钥（生产环境应从环境变量 HGEN_SECRET 覆盖）
+  token_ttl_hours: 12                     # 登录令牌有效期（小时）
+
+llm:
+  provider: deepseek
+  base_url: "https://api.deepseek.com/v1/chat/completions"  # 模型服务地址（可从环境变量 LLM_BASE_URL 覆盖）
+  api_key: ""                              # 为空时 LLM 关闭，RAG 自动降级为抽取式回答
+  model: "deepseek-chat"                   # 模型名
+  timeout_seconds: 20
+
+rag:
+  chunk_size: 400          # 知识库分块的目标字符数
+  top_k: 3                 # 检索返回的最大片段数
+  min_score: 0.005         # 低于该相似度的片段不采纳（短问题相似度较低，阈值不宜过高）
+
+redlines:
+  update_interval_minutes: 15   # 数据更新周期，超过即标"待刷新"（红线⑥）
+  manual_reasons:               # 四类强制转人工情形（红线⑤）
+    - meter_missing             # 倍率/生效时间缺失
+    - no_evidence               # 资料无依据
+    - version_conflict          # 版本冲突
+    - system_down               # 系统不可用

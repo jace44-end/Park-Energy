@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-11-19T14:00:00",
+  "update_interval_minutes": 15,
+  "buildings": [
+    {"id": "B1", "name": "1号办公楼", "floor_area": 12000},
+    {"id": "B2", "name": "2号办公楼", "floor_area": 9800},
+    {"id": "P1", "name": "生产厂区A线", "floor_area": 15000}
+  ],
+  "meters": [
+    {"id": "M-001", "building": "B1", "type": "total", "name": "1号楼总表", "ratio": 1.0, "today_kwh": 3820, "branch_sum_kwh": 3788, "status": "normal"},
+    {"id": "M-002", "building": "B1", "type": "branch", "name": "1号楼空调分表", "ratio": 1.0, "today_kwh": 1520, "branch_sum_kwh": null, "status": "normal"},
+    {"id": "M-003", "building": "B1", "type": "branch", "name": "1号楼照明插座分表", "ratio": 1.0, "today_kwh": 860, "branch_sum_kwh": null, "status": "normal"},
+    {"id": "M-004", "building": "B1", "type": "branch", "name": "1号楼机房分表", "ratio": 1.0, "today_kwh": 1408, "branch_sum_kwh": null, "status": "normal"},
+    {"id": "M-010", "building": "B2", "type": "total", "name": "2号楼总表", "ratio": 1.0, "today_kwh": 2610, "branch_sum_kwh": 2561, "status": "normal"},
+    {"id": "M-011", "building": "B2", "type": "branch", "name": "2号楼空调分表", "ratio": 1.0, "today_kwh": 1140, "branch_sum_kwh": null, "status": "normal"},
+    {"id": "M-012", "building": "B2", "type": "branch", "name": "2号楼生产设备分表", "ratio": 1.0, "today_kwh": 1421, "branch_sum_kwh": null, "status": "normal"},
+    {"id": "M-020", "building": "P1", "type": "total", "name": "生产A线总表", "ratio": 10.0, "today_kwh": 31500, "branch_sum_kwh": 4200, "status": "ratio_error", "note": "换表后倍率未更新，读数被放大十倍（证据 f11）"},
+    {"id": "M-021", "building": "P1", "type": "branch", "name": "A线空压机分表", "ratio": 1.0, "today_kwh": 1680, "branch_sum_kwh": null, "status": "normal"},
+    {"id": "M-022", "building": "P1", "type": "branch", "name": "A线生产线分表", "ratio": 1.0, "today_kwh": 2520, "branch_sum_kwh": null, "status": "normal"}
+  ],
+  "hourly_load": [820, 780, 760, 770, 800, 900, 1100, 1450, 1720, 1880, 1950, 2010, 2060, 1980, 1920, 1990, 2100, 2240, 2380, 2210, 1860, 1500, 1150, 950],
+  "monthly_kpi": {"unit_output_kwh_trend_pct": 14.0, "target_drop_pct": 8.0, "month_check_man_days": 4, "locate_days_current": 3.0, "locate_days_target": 0.5, "budget_total_wan": 18}
+}

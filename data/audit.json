@@ -1,0 +1,446 @@
+[
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:01:48"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:03:05"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:04:13"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-0A5BAA",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:04:14"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "?????????????",
+    "mode": "extract",
+    "hits": 0,
+    "ts": "2026-11-19T14:04:14"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:04:14"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:04:41"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表后倍率未更新怎么处理？",
+    "mode": "extract",
+    "hits": 1,
+    "ts": "2026-11-19T14:04:41"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "数据红线有哪些？",
+    "mode": "extract",
+    "hits": 0,
+    "ts": "2026-11-19T14:04:41"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:09:15"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:09:28"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:09:52"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-6EF31E",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:09:52"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-11-19T14:09:52"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:09:52"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:10:17"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-80E0B6",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:10:17"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:10:32"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-C17991",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:10:32"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:28:33"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:28:33"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:29:04"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:29:04"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-69C7C7",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:29:04"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-11-19T14:29:04"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:31:52"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:31:52"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-FF28F0",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:31:52"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-11-19T14:31:52"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:35:38"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:35:38"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-B1CFB8",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:35:38"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-11-19T14:35:38"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:35:43"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:35:43"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-D1BE17",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:35:43"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-11-19T14:35:43"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T14:40:08"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T14:40:08"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-3C2E09",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T14:40:08"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-11-19T14:40:08"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-11-19T16:11:05"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-11-19T16:11:05"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261119-4225A3",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-11-19T16:11:05"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-11-19T16:11:05"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-12-03T12:46:10"
+  },
+  {
+    "event": "agent_diagnose",
+    "user": "admin",
+    "question": "分析 M-020 电耗异常，是不是倍率问题？",
+    "run_id": "RUN-20261203-124610",
+    "intent": "anomaly_diagnosis",
+    "tools": [
+      "check_redline",
+      "get_meter_reading",
+      "get_hourly_load",
+      "search_knowledge",
+      "lookup_graph",
+      "check_manual"
+    ],
+    "manual_required": true,
+    "biz_id": "HG-20261203-8B2774",
+    "ts": "2026-12-03T12:46:10"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-12-03T12:46:10"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-12-03T12:56:09"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-12-03T12:56:09"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261203-CD1F09",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-12-03T12:56:09"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-12-03T12:56:09"
+  },
+  {
+    "event": "agent_diagnose",
+    "user": "admin",
+    "question": "分析 M-020 电耗异常，是不是倍率问题？",
+    "run_id": "RUN-20261203-125609",
+    "intent": "anomaly_diagnosis",
+    "tools": [
+      "check_redline",
+      "get_meter_reading",
+      "get_hourly_load",
+      "search_knowledge",
+      "lookup_graph",
+      "check_manual"
+    ],
+    "manual_required": true,
+    "biz_id": "HG-20261203-F21694",
+    "ts": "2026-12-03T12:56:09"
+  },
+  {
+    "event": "login",
+    "username": "admin",
+    "role": "admin",
+    "ts": "2026-12-03T13:29:46"
+  },
+  {
+    "event": "login",
+    "username": "guest",
+    "role": "viewer",
+    "ts": "2026-12-03T13:29:46"
+  },
+  {
+    "event": "analyze",
+    "user": "admin",
+    "meter": "M-020",
+    "biz_id": "HG-20261203-37C9A3",
+    "manual_required": true,
+    "manual_reason": "倍率/生效时间缺失",
+    "ts": "2026-12-03T13:29:46"
+  },
+  {
+    "event": "rag_ask",
+    "user": "admin",
+    "question": "换表倍率异常怎么处理",
+    "mode": "extract",
+    "hits": 3,
+    "ts": "2026-12-03T13:29:46"
+  },
+  {
+    "event": "agent_diagnose",
+    "user": "admin",
+    "question": "分析 M-020 电耗异常，是不是倍率问题？",
+    "run_id": "RUN-20261203-132946",
+    "intent": "anomaly_diagnosis",
+    "tools": [
+      "check_redline",
+      "get_meter_reading",
+      "get_hourly_load",
+      "search_knowledge",
+      "lookup_graph",
+      "check_manual"
+    ],
+    "manual_required": true,
+    "biz_id": "HG-20261203-B766E5",
+    "ts": "2026-12-03T13:29:46"
+  }
+]

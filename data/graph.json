@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {"id": "n_gu",   "label": "顾明岚", "type": "person", "desc": "园区能源经理 · 立项推动者"},
+    {"id": "n_lin",  "label": "林亦舟", "type": "person", "desc": "机房值守员 · 主问题提出人"},
+    {"id": "n_tang", "label": "唐映秋", "type": "person", "desc": "节能项目专员 · 流程与交接"},
+    {"id": "n_qin",  "label": "秦芮",   "type": "person", "desc": "计量数据工程师 · 数据口径"},
+    {"id": "n_fu",   "label": "傅景",   "type": "person", "desc": "电气安全主管 · 一票否决"},
+    {"id": "n_ye",   "label": "叶书",   "type": "person", "desc": "租户运营代表 · 服务验收"},
+    {"id": "n_ems",    "label": "EMS 能源管理", "type": "system", "desc": "三套系统之一"},
+    {"id": "n_gw",     "label": "智能电表网关", "type": "system", "desc": "240 块电表每 15 分钟采集"},
+    {"id": "n_bill",   "label": "物业计费",     "type": "system", "desc": "租户计费规则承载"},
+    {"id": "n_flow",  "label": "六节点主流程", "type": "process", "desc": "抄表→归集→对比→定位→建议→人工确认"},
+    {"id": "n_anom",  "label": "异常定位",     "type": "process", "desc": "3 天 → 目标半天"},
+    {"id": "n_req1",  "label": "REQ-1 计量口径治理", "type": "req", "desc": "P0 · 账实差异<1% 前置瓶颈"},
+    {"id": "n_req2",  "label": "REQ-2 节点耗时基线", "type": "req", "desc": "P0 · 3天→半天可验收前提"},
+    {"id": "n_req3",  "label": "REQ-3 审批矩阵固化", "type": "req", "desc": "P0 · 只读边界与人工兜底"},
+    {"id": "n_rl1",   "label": "红线·只读",   "type": "rule", "desc": "不得自动断电或调配电参数"},
+    {"id": "n_rl2",   "label": "红线·安全负荷", "type": "rule", "desc": "不得以节能影响安全负荷或生产保障"},
+    {"id": "n_rl3",   "label": "红线·转人工",  "type": "rule", "desc": "四类情形强制转人工并留痕"},
+    {"id": "n_data",  "label": "能耗与设备数据", "type": "data", "desc": "只读 · 电表倍率/回路图/日历/计费规则"}
+  ],
+  "edges": [
+    {"from": "n_gu",   "to": "n_req1",  "label": "确认口径"},
+    {"from": "n_lin",  "to": "n_anom",  "label": "提出异常"},
+    {"from": "n_tang", "to": "n_flow",  "label": "维护流程"},
+    {"from": "n_qin",  "to": "n_data",  "label": "只读维护"},
+    {"from": "n_fu",   "to": "n_rl2",   "label": "负责红线"},
+    {"from": "n_ye",   "to": "n_req4",  "label": "服务闭环"},
+    {"from": "n_ems",  "to": "n_data",  "label": "供给"},
+    {"from": "n_gw",   "to": "n_data",  "label": "采集"},
+    {"from": "n_bill", "to": "n_data",  "label": "计费规则"},
+    {"from": "n_data", "to": "n_anom",  "label": "输入"},
+    {"from": "n_flow", "to": "n_anom",  "label": "包含"},
+    {"from": "n_anom", "to": "n_req1",  "label": "依赖治理"},
+    {"from": "n_anom", "to": "n_req2",  "label": "依赖基线"},
+    {"from": "n_rl1",  "to": "n_data",  "label": "约束"},
+    {"from": "n_rl3",  "to": "n_anom",  "label": "兜底"},
+    {"from": "n_gu",   "to": "n_flow",  "label": "推动"},
+    {"from": "n_fu",   "to": "n_req3",  "label": "牵头固化"}
+  ]
+}
