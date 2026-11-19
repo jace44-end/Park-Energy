@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>园区能耗与异常定位智能体系统</title>
+</head>
+<body>
+  <!-- 登录视图 -->
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand"><span class="mark">HG</span><div><strong>园区能耗与异常定位</strong><small>智能体系统 · FastAPI + RAG</small></div></div>
+      <label>用户名</label>
+      <input id="login-user" type="text" placeholder="用户名">
+      <label>口令</label>
+      <input id="login-pass" type="password" placeholder="口令" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="primary" id="login-btn" onclick="doLogin()">登 录</button>
+      <div id="login-err" class="login-err" hidden></div>
+      <div class="demo-tip">
+        演示账号（密码均为 <code>demo123</code>）：<br>
+        <b>admin</b> 管理员 · <b>guminglan</b> 经理 · <b>linyizhou</b> 值守员 · <b>guest</b> 访客
+      </div>
+    </div>
+  </div>
+
+  <!-- 主应用视图 -->
+  <div id="app-view" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">HG</span><div><strong>能耗智能体</strong><small id="user-name"></small></div></div>
+      <nav id="nav"></nav>
+      <button class="ghost" onclick="logout()">退出登录</button>
+    </aside>
+    <main id="main"></main>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+
+  <!-- 内联引导：静态资源必须显式带 sharecode，否则网关 403 会导致 JS 不加载、按钮点击无反应 -->
+  <script>
+  (function () {
+    var code = new URLSearchParams(location.search).get("sharecode") || "";
+    var suffix = code ? "&sharecode=" + encodeURIComponent(code) : "";
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "/static/style.css?v=8" + suffix;  // 样式也带访问码
+    document.head.appendChild(link);
+    var script = document.createElement("script");
+    script.src = "/static/app.js?v=8" + suffix;    // 关键：JS 带访问码才能被网关放行
+    script.onerror = function () {
+      var el = document.getElementById("login-err");
+      if (el) { el.textContent = "脚本加载失败，请确认链接末尾带 sharecode 参数后重试"; el.hidden = false; }
+    };
+    document.body.appendChild(script);
+  })();
+  </script>
+</body>
+</html>
