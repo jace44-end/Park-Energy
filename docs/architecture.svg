@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="920" height="640" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a2332">园区能耗与异常定位智能体系统 · 分层架构图</text>
+
+  <!-- 用户层 -->
+  <rect x="80" y="60" width="760" height="58" rx="10" fill="#F4F7FB" stroke="#B8C4D4"/>
+  <text x="100" y="86" font-size="14" font-weight="bold" fill="#334">用户层（4 类角色 · 分层权限）</text>
+  <rect x="360" y="70" width="90" height="28" rx="6" fill="#1565C0"/><text x="405" y="89" text-anchor="middle" font-size="12" fill="#fff">admin</text>
+  <rect x="460" y="70" width="90" height="28" rx="6" fill="#2E7D32"/><text x="505" y="89" text-anchor="middle" font-size="12" fill="#fff">manager</text>
+  <rect x="560" y="70" width="90" height="28" rx="6" fill="#F9A825"/><text x="605" y="89" text-anchor="middle" font-size="12" fill="#fff">operator</text>
+  <rect x="660" y="70" width="90" height="28" rx="6" fill="#78909C"/><text x="705" y="89" text-anchor="middle" font-size="12" fill="#fff">viewer</text>
+
+  <line x1="460" y1="118" x2="460" y2="140" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 表现层 -->
+  <rect x="80" y="142" width="760" height="86" rx="10" fill="#E8F1FA" stroke="#64A0D8"/>
+  <text x="100" y="168" font-size="14" font-weight="bold" fill="#1E4E79">表现层 · static/（自包含单页 standalone.html，零 /static 外链）</text>
+  <text x="100" y="188" font-size="12" fill="#445">职责：展示 + 权限显隐（hasCap 仅体验层）；不做权限判定、不做业务逻辑</text>
+  <g font-size="11" fill="#1E4E79">
+    <rect x="110" y="196" width="80" height="24" rx="5" fill="#fff" stroke="#64A0D8"/><text x="150" y="212" text-anchor="middle">登录</text>
+    <rect x="200" y="196" width="90" height="24" rx="5" fill="#fff" stroke="#64A0D8"/><text x="245" y="212" text-anchor="middle">能耗总览</text>
+    <rect x="300" y="196" width="100" height="24" rx="5" fill="#fff" stroke="#1565C0"/><text x="350" y="212" text-anchor="middle" fill="#1565C0">智能体诊断★</text>
+    <rect x="410" y="196" width="90" height="24" rx="5" fill="#fff" stroke="#64A0D8"/><text x="455" y="212" text-anchor="middle">异常分析</text>
+    <rect x="510" y="196" width="90" height="24" rx="5" fill="#fff" stroke="#64A0D8"/><text x="555" y="212" text-anchor="middle">RAG问答</text>
+    <rect x="610" y="196" width="80" height="24" rx="5" fill="#fff" stroke="#64A0D8"/><text x="650" y="212" text-anchor="middle">知识库</text>
+    <rect x="700" y="196" width="60" height="24" rx="5" fill="#fff" stroke="#64A0D8"/><text x="730" y="212" text-anchor="middle">图谱</text>
+    <rect x="770" y="196" width="60" height="24" rx="5" fill="#fff" stroke="#64A0D8"/><text x="800" y="212" text-anchor="middle">管理</text>
+  </g>
+  <text x="460" y="252" text-anchor="middle" font-size="12" fill="#78909C">HTTP/JSON · 统一响应 {"ok": true, "data": …, "error": null}</text>
+  <line x1="460" y1="230" x2="460" y2="266" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 接口层 -->
+  <rect x="80" y="268" width="760" height="72" rx="10" fill="#E3F2E1" stroke="#66A55F"/>
+  <text x="100" y="294" font-size="14" font-weight="bold" fill="#2C5E28">接口层 · app/main.py（FastAPI）</text>
+  <text x="100" y="314" font-size="12" fill="#345">认证鉴权 HMAC 令牌（三候选通道）· ROLE_CAPS 最终权限防线 · 统一响应 · 审计入口 · 全部 REST 端点</text>
+  <text x="100" y="332" font-size="12" fill="#345">/api/agent/diagnose ★ /api/rag/ask /api/energy/* /api/graph /api/kb/* /api/admin/*</text>
+
+  <line x1="460" y1="340" x2="460" y2="362" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 领域层 -->
+  <rect x="80" y="364" width="760" height="98" rx="10" fill="#FBF3E4" stroke="#D8A856"/>
+  <text x="100" y="390" font-size="14" font-weight="bold" fill="#8A6320">领域层 · 4 个业务模块（互不依赖，经接口层调用）</text>
+  <rect x="110" y="402" width="180" height="50" rx="6" fill="#fff" stroke="#D8A856"/>
+  <text x="200" y="421" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6320">agent.py 多智能体引擎</text>
+  <text x="200" y="440" text-anchor="middle" font-size="11" fill="#665">编排/诊断/知识/安全 · 7工具 · ReAct轨迹</text>
+  <rect x="310" y="402" width="150" height="50" rx="6" fill="#fff" stroke="#D8A856"/>
+  <text x="385" y="421" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6320">rag.py 检索</text>
+  <text x="385" y="440" text-anchor="middle" font-size="11" fill="#665">bigram TF-IDF + LLM可选</text>
+  <rect x="480" y="402" width="150" height="50" rx="6" fill="#fff" stroke="#D8A856"/>
+  <text x="555" y="421" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6320">energy.py 分析</text>
+  <text x="555" y="440" text-anchor="middle" font-size="11" fill="#665">总览 / 电表 / 异常定位</text>
+  <rect x="650" y="402" width="150" height="50" rx="6" fill="#fff" stroke="#D8A856"/>
+  <text x="725" y="421" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6320">graph.py 图谱</text>
+  <text x="725" y="440" text-anchor="middle" font-size="11" fill="#665">18节点 / 17边 / 详情</text>
+  <line x1="200" y1="452" x2="200" y2="470" stroke="#C43B3B" stroke-width="2"/>
+  <line x1="385" y1="452" x2="385" y2="470" stroke="#C43B3B" stroke-width="2"/>
+  <line x1="555" y1="452" x2="555" y2="470" stroke="#C43B3B" stroke-width="2"/>
+  <line x1="725" y1="452" x2="725" y2="470" stroke="#C43B3B" stroke-width="2"/>
+
+  <!-- 红线总线（横切） -->
+  <rect x="110" y="470" width="690" height="40" rx="8" fill="#FDECEC" stroke="#C43B3B" stroke-width="2"/>
+  <text x="455" y="495" text-anchor="middle" font-size="13" font-weight="bold" fill="#A03030">横切红线总线 · redlines.py（所有输出必经，不可绕过）：check_readonly 白名单 · needs_manual 转人工 · audit 审计</text>
+
+  <line x1="460" y1="510" x2="460" y2="532" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="560" y="526" font-size="11" fill="#78909C">只读 · 不写外部系统</text>
+
+  <!-- 数据层 -->
+  <rect x="80" y="534" width="760" height="80" rx="10" fill="#EEF0F4" stroke="#8A94A6"/>
+  <text x="100" y="560" font-size="14" font-weight="bold" fill="#3A4556">数据层 · 数据替身（可替换为真实 EMS / 电表网关 / 物业计费只读接口）</text>
+  <g font-size="12" fill="#3A4556">
+    <rect x="110" y="572" width="150" height="28" rx="5" fill="#fff" stroke="#8A94A6"/><text x="185" y="590" text-anchor="middle">data/energy.json</text>
+    <rect x="270" y="572" width="130" height="28" rx="5" fill="#fff" stroke="#8A94A6"/><text x="335" y="590" text-anchor="middle">data/graph.json</text>
+    <rect x="410" y="572" width="130" height="28" rx="5" fill="#fff" stroke="#8A94A6"/><text x="475" y="590" text-anchor="middle">data/users.json</text>
+    <rect x="550" y="572" width="130" height="28" rx="5" fill="#fff" stroke="#8A94A6"/><text x="615" y="590" text-anchor="middle">data/audit.json</text>
+    <rect x="690" y="572" width="140" height="28" rx="5" fill="#fff" stroke="#8A94A6"/><text x="760" y="590" text-anchor="middle">knowledge/*.md</text>
+  </g>
+
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#90A4AE"/>
+    </marker>
+  </defs>
+</svg>

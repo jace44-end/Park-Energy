@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="920" height="560" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a2332">多智能体协同诊断工作流（ReAct · 真实调用 · 轨迹可回放）</text>
+
+  <!-- 起点 -->
+  <rect x="40" y="60" width="160" height="52" rx="10" fill="#1565C0"/>
+  <text x="120" y="82" text-anchor="middle" font-size="13" fill="#fff">用户提问</text>
+  <text x="120" y="100" text-anchor="middle" font-size="11" fill="#DCE8F5">"分析 M-020 电耗异常"</text>
+  <line x1="200" y1="86" x2="238" y2="86" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar2)"/>
+
+  <!-- 编排器 -->
+  <rect x="240" y="52" width="200" height="70" rx="10" fill="#FBF3E4" stroke="#D8A856" stroke-width="2"/>
+  <text x="340" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#8A6320">Orchestrator 编排器</text>
+  <text x="340" y="98" text-anchor="middle" font-size="11" fill="#665">意图识别 → 任务规划 plan</text>
+  <text x="340" y="114" text-anchor="middle" font-size="11" fill="#665">（anomaly / redline / graph / qa）</text>
+  <line x1="440" y1="86" x2="478" y2="86" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar2)"/>
+
+  <!-- 循环框 -->
+  <rect x="480" y="40" width="420" height="200" rx="12" fill="#FCFCF8" stroke="#B8C4D4" stroke-dasharray="6 4"/>
+  <text x="690" y="62" text-anchor="middle" font-size="12" fill="#78909C">ReAct 循环 · 每步记录 trace：Thought → Action → Observation</text>
+
+  <!-- 诊断agent -->
+  <rect x="500" y="74" width="380" height="48" rx="8" fill="#E8F1FA" stroke="#64A0D8"/>
+  <text x="516" y="95" font-size="13" font-weight="bold" fill="#1E4E79">DiagnosticAgent 诊断智能体</text>
+  <text x="516" y="113" font-size="11" fill="#445">真实调用工具：get_meter_reading · get_hourly_load · get_overview_kpi</text>
+
+  <!-- 知识agent -->
+  <rect x="500" y="132" width="380" height="48" rx="8" fill="#E8F1FA" stroke="#64A0D8"/>
+  <text x="516" y="153" font-size="13" font-weight="bold" fill="#1E4E79">KnowledgeAgent 知识智能体</text>
+  <text x="516" y="171" font-size="11" fill="#445">search_knowledge(RAG) · lookup_graph(知识图谱取证)</text>
+
+  <!-- 规则agent -->
+  <rect x="500" y="190" width="380" height="40" rx="8" fill="#FFF8E1" stroke="#D8A856"/>
+  <text x="516" y="207" font-size="13" font-weight="bold" fill="#8A6320">异常视图组装（倍率 / 总分表 / 归属 三类规则）</text>
+  <text x="516" y="224" font-size="11" fill="#665">置信度计算 · 证据编号引用（f11 倍率、f10 归属…）</text>
+
+  <line x1="690" y1="240" x2="690" y2="268" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar2)"/>
+
+  <!-- 安全agent -->
+  <rect x="480" y="270" width="420" height="72" rx="10" fill="#FDECEC" stroke="#C43B3B" stroke-width="2"/>
+  <text x="690" y="296" text-anchor="middle" font-size="14" font-weight="bold" fill="#A03030">SafetyAgent 安全智能体 · 终审</text>
+  <text x="690" y="316" text-anchor="middle" font-size="11" fill="#744">check_redline（只读白名单）· check_manual（四类强制转人工）</text>
+  <text x="690" y="333" text-anchor="middle" font-size="11" fill="#744">倍率缺失 / 无依据 / 版本冲突 / 低置信度 → 签核留空 signer=null</text>
+
+  <!-- 分支 -->
+  <line x1="480" y1="306" x2="300" y2="306" stroke="#2E7D32" stroke-width="2" marker-end="url(#arg)"/>
+  <line x1="900" y1="306" x2="900" y2="306" stroke="none"/>
+  <line x1="480" y1="306" x2="440" y2="306" stroke="none"/>
+  <line x1="300" y1="306" x2="300" y2="360" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="380" y="296" text-anchor="middle" font-size="11" fill="#2E7D32">通过</text>
+  <line x1="900" y1="306" x2="900" y2="360" stroke="none"/>
+  <line x1="900" y1="306" x2="760" y2="380" stroke="#C43B3B" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="850" y="350" text-anchor="middle" font-size="11" fill="#C43B3B">触发转人工</text>
+
+  <!-- 结论 -->
+  <rect x="180" y="362" width="240" height="60" rx="10" fill="#E3F2E1" stroke="#66A55F"/>
+  <text x="300" y="386" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C5E28">结论生成</text>
+  <text x="300" y="406" text-anchor="middle" font-size="11" fill="#445">LLM 自然语言（可选）/ 本地推理兜底</text>
+  <line x1="760" y1="382" x2="700" y2="470" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar2)"/>
+  <line x1="420" y1="400" x2="640" y2="470" stroke="#90A4AE" stroke-width="2" marker-end="url(#ar2)"/>
+
+  <!-- 轨迹回放 -->
+  <rect x="440" y="472" width="420" height="62" rx="10" fill="#F4F7FB" stroke="#B8C4D4" stroke-width="2"/>
+  <text x="650" y="496" text-anchor="middle" font-size="14" font-weight="bold" fill="#334">审计留痕 + 完整 ReAct 轨迹返回前端回放</text>
+  <text x="650" y="516" text-anchor="middle" font-size="11" fill="#665">run_id · biz_id(HG前缀) · 21 步链路逐帧可视化 · viewer 角色越权被 403 拦截</text>
+
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#90A4AE"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#C43B3B"/>
+    </marker>
+  </defs>
+</svg>
