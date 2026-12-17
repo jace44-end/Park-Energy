@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="920" height="470" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a2332">业务闭环：总分表核对 → 异常定位 → 转人工确认（全程只读）</text>
+
+  <!-- 数据源 -->
+  <rect x="40" y="60" width="180" height="120" rx="10" fill="#EEF0F4" stroke="#8A94A6"/>
+  <text x="130" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#3A4556">现场数据源</text>
+  <text x="130" y="108" text-anchor="middle" font-size="11" fill="#556">EMS 能耗管理系统</text>
+  <text x="130" y="126" text-anchor="middle" font-size="11" fill="#556">智能电表网关（240 块）</text>
+  <text x="130" y="144" text-anchor="middle" font-size="11" fill="#556">物业计费系统</text>
+  <text x="130" y="166" text-anchor="middle" font-size="11" fill="#A03030">三套系统互不打通</text>
+  <line x1="220" y1="120" x2="262" y2="120" stroke="#2E7D32" stroke-width="2" marker-end="url(#arb)"/>
+  <text x="240" y="110" text-anchor="middle" font-size="10" fill="#2E7D32">只读</text>
+
+  <!-- 核对 -->
+  <rect x="264" y="80" width="190" height="80" rx="10" fill="#E8F1FA" stroke="#64A0D8"/>
+  <text x="359" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E4E79">自动总分表核对</text>
+  <text x="359" y="124" text-anchor="middle" font-size="11" fill="#445">branch_sum vs total 差异</text>
+  <text x="359" y="142" text-anchor="middle" font-size="11" fill="#445">目标：账实差异 &lt; 1%</text>
+  <line x1="454" y1="120" x2="492" y2="120" stroke="#90A4AE" stroke-width="2" marker-end="url(#arb)"/>
+
+  <!-- 定位 -->
+  <rect x="494" y="80" width="190" height="80" rx="10" fill="#FBF3E4" stroke="#D8A856"/>
+  <text x="589" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#8A6320">异常智能定位</text>
+  <text x="589" y="124" text-anchor="middle" font-size="11" fill="#665">倍率错误(f11) / 归属不清(f10)</text>
+  <text x="589" y="142" text-anchor="middle" font-size="11" fill="#665">RAG 取证 + 图谱关联</text>
+  <line x1="684" y1="120" x2="722" y2="120" stroke="#90A4AE" stroke-width="2" marker-end="url(#arb)"/>
+
+  <!-- 报告 -->
+  <rect x="724" y="80" width="160" height="80" rx="10" fill="#E3F2E1" stroke="#66A55F"/>
+  <text x="804" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#2C5E28">诊断报告</text>
+  <text x="804" y="124" text-anchor="middle" font-size="11" fill="#445">证据编号可追溯</text>
+  <text x="804" y="142" text-anchor="middle" font-size="11" fill="#445">3 天 → 半天</text>
+
+  <!-- 分支 -->
+  <line x1="589" y1="160" x2="589" y2="205" stroke="#C43B3B" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="620" y="190" font-size="11" fill="#C43B3B">低置信 / 倍率缺失</text>
+
+  <!-- 转人工 -->
+  <rect x="494" y="207" width="190" height="80" rx="10" fill="#FDECEC" stroke="#C43B3B" stroke-width="2"/>
+  <text x="589" y="231" text-anchor="middle" font-size="13" font-weight="bold" fill="#A03030">强制转人工（红线⑤）</text>
+  <text x="589" y="251" text-anchor="middle" font-size="11" fill="#744">签核留空 signer=null</text>
+  <text x="589" y="269" text-anchor="middle" font-size="11" fill="#744">责任人具名确认</text>
+  <line x1="684" y1="247" x2="724" y2="247" stroke="#90A4AE" stroke-width="2" marker-end="url(#arb)"/>
+
+  <!-- 审计 -->
+  <rect x="726" y="207" width="158" height="80" rx="10" fill="#F4F7FB" stroke="#B8C4D4"/>
+  <text x="805" y="231" text-anchor="middle" font-size="13" font-weight="bold" fill="#334">全程审计留痕</text>
+  <text x="805" y="251" text-anchor="middle" font-size="11" fill="#556">biz_id(HG) + 操作人</text>
+  <text x="805" y="269" text-anchor="middle" font-size="11" fill="#556">不记录口令/令牌</text>
+
+  <!-- 底部KPI -->
+  <rect x="40" y="320" width="840" height="110" rx="10" fill="#F4F7FB" stroke="#B8C4D4"/>
+  <text x="60" y="348" font-size="14" font-weight="bold" fill="#334">目标 KPI（来自立项基线）</text>
+  <g text-anchor="middle" font-size="12">
+    <rect x="70" y="362" width="190" height="52" rx="6" fill="#fff" stroke="#64A0D8"/>
+    <text x="165" y="382" fill="#1E4E79" font-weight="bold">电耗同比 +14% → -8%</text>
+    <text x="165" y="402" fill="#78909C" font-size="11">证据 f00</text>
+    <rect x="290" y="362" width="190" height="52" rx="6" fill="#fff" stroke="#D8A856"/>
+    <text x="385" y="382" fill="#8A6320" font-weight="bold">异常定位 3天 → 半天</text>
+    <text x="385" y="402" fill="#78909C" font-size="11">证据 f00</text>
+    <rect x="510" y="362" width="190" height="52" rx="6" fill="#fff" stroke="#66A55F"/>
+    <text x="605" y="382" fill="#2C5E28" font-weight="bold">月底核对 4人天 → 自动</text>
+    <text x="605" y="402" fill="#78909C" font-size="11">证据 f12</text>
+    <rect x="730" y="362" width="130" height="52" rx="6" fill="#fff" stroke="#C43B3B"/>
+    <text x="795" y="382" fill="#A03030" font-weight="bold">账实差异 &lt; 1%</text>
+    <text x="795" y="402" fill="#78909C" font-size="11">证据 f10</text>
+  </g>
+
+  <defs>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#90A4AE"/>
+    </marker>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#C43B3B"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "id": "u001",
+      "username": "admin",
+      "salt": "s1",
+      "role": "admin",
+      "name": "?????",
+      "level": 4,
+      "enabled": true,
+      "password": "42fdde78baad427db42689fb31c2fe3cb331864487ac43dd787da112878b35c3"
+    },
+    {
+      "id": "u002",
+      "username": "guminglan",
+      "salt": "s2",
+      "role": "manager",
+      "name": "???????????",
+      "level": 3,
+      "enabled": true,
+      "password": "bdb2ab2c899ab798639afa86abcdb82fe2f09e91f9a6b1375f2d701870a9698a"
+    },
+    {
+      "id": "u003",
+      "username": "linyizhou",
+      "salt": "s3",
+      "role": "operator",
+      "name": "??????????",
+      "level": 2,
+      "enabled": true,
+      "password": "160109127fb859c99537e078d5344dd64d201dfa9476c7d227ddfc0b53f58686"
+    },
+    {
+      "id": "u004",
+      "username": "tangyingqiu",
+      "salt": "s4",
+      "role": "operator",
+      "name": "???????????",
+      "level": 2,
+      "enabled": true,
+      "password": "daebed6549bbb304cd684204876c6cc6bf8c6c65aaf3d648722e446e969bfd14"
+    },
+    {
+      "id": "u005",
+      "username": "guest",
+      "salt": "s5",
+      "role": "viewer",
+      "name": "??",
+      "level": 1,
+      "enabled": true,
+      "password": "af61c673051a19d43a18b4c6bb9b654a1f5effe59b290b3c8471bc19b7d61be9"
+    }
+  ]
+}
